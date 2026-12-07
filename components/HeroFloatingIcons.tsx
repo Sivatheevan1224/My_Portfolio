@@ -1,6 +1,5 @@
 "use client"
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import HeroStarBackground from './HeroStarBackground';
 import { 
   FiCode, FiGitBranch, FiTerminal, FiDatabase, FiServer, FiLayers, FiCpu, FiCloud,
@@ -108,41 +107,36 @@ const HeroFloatingIcons = () => {
         }}
       />
 
-      {/* Floating Tech & Developer Icons - Crisp & subtle background icons */}
-      <div className="opacity-80 dark:opacity-45 pointer-events-none">
+      {/* Floating Tech & Developer Icons - Lightweight CSS GPU-composited animations */}
+      <div className="opacity-75 dark:opacity-45 pointer-events-none">
         {icons.map((item, index) => {
           const { Icon, color, size, delay } = item;
           const position = positions[index % positions.length];
+          const hideOnMobile = index >= 14 ? 'hidden md:block' : '';
 
           // Calculate mouse-based movement - smooth parallax
           const moveX = (mousePosition.x - viewport.width / 2) / (45 + index * 2);
           const moveY = (mousePosition.y - viewport.height / 2) / (45 + index * 2);
 
           return (
-            <motion.div
+            <div
               key={index}
-              className={`absolute ${position} ${color} ${size}`}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{
-                opacity: [0.5, 0.95, 0.5],
-                scale: [0.9, 1.15, 0.9],
-                y: [0, -25, 0],
-                rotate: [0, 10, -10, 0],
-              }}
-              transition={{
-                duration: 6 + index * 0.25,
-                repeat: Infinity,
-                delay: delay,
-                ease: "easeInOut",
-              }}
+              className={`absolute ${position} ${color} ${size} ${hideOnMobile}`}
               style={{
-                transform: `translate(${moveX}px, ${moveY}px)`,
+                transform: `translate3d(${moveX}px, ${moveY}px, 0)`,
                 transition: 'transform 0.3s ease-out',
-                filter: 'drop-shadow(0 0 6px rgba(67, 97, 238, 0.25))',
               }}
             >
-              <Icon />
-            </motion.div>
+              <div
+                className="animate-float-slow"
+                style={{
+                  animationDuration: `${6 + (index % 5) * 0.8}s`,
+                  animationDelay: `${delay}s`,
+                }}
+              >
+                <Icon />
+              </div>
+            </div>
           );
         })}
       </div>

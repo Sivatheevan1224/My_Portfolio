@@ -267,7 +267,17 @@ const HeroStarBackground = () => {
       ctx.restore();
     };
 
-    const render = () => {
+    let isVisible = true;
+    let lastFrameTime = 0;
+
+    const render = (now = 0) => {
+      if (!isVisible) return;
+      const minInterval = window.innerWidth < 768 ? 33 : 16;
+      if (now - lastFrameTime < minInterval) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = now;
       ctx.clearRect(0, 0, width, height);
 
       // Random background shooting star generator (every ~3-4 seconds)
@@ -340,6 +350,18 @@ const HeroStarBackground = () => {
       }
     };
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const wasVisible = isVisible;
+        isVisible = entry.isIntersecting;
+        if (isVisible && !wasVisible && !prefersReducedMotion) {
+          animationFrameId = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(canvas);
+
     window.addEventListener("resize", resizeCanvas);
     window.addEventListener("mousemove", handleMouseMove);
     window.addEventListener("mouseleave", handleMouseLeave);
@@ -348,6 +370,7 @@ const HeroStarBackground = () => {
     render();
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", resizeCanvas);
       window.removeEventListener("mousemove", handleMouseMove);

@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image, { StaticImageData } from "next/image";
 import { EXPERIENCES } from "@/constants";
@@ -23,7 +23,43 @@ interface ExperienceItem {
   skills?: string[];
 }
 
+const MONTH_INDEX: Record<string, number> = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+};
+
+function formatExperiencePeriod(period: string, now: Date): string {
+  const basePeriod = period.split("·")[0].trim();
+  const match = basePeriod.match(/^([A-Za-z]{3})\s+(\d{4})\s*-\s*(Present|([A-Za-z]{3})\s+(\d{4}))$/i);
+  if (!match) return period;
+
+  const startMonth = MONTH_INDEX[match[1].toLowerCase()];
+  const startYear = parseInt(match[2], 10);
+  if (startMonth === undefined || Number.isNaN(startYear)) return period;
+
+  const isPresent = match[3].toLowerCase() === "present";
+  const endMonth = isPresent ? now.getMonth() : MONTH_INDEX[match[4].toLowerCase()];
+  const endYear = isPresent ? now.getFullYear() : parseInt(match[5], 10);
+  if (endMonth === undefined || Number.isNaN(endYear)) return period;
+
+  const totalMonths = (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+  if (totalMonths < 1) return basePeriod;
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts: string[] = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
+
+  return `${basePeriod} · ${parts.join(" ")}`;
+}
+
 const Experience = () => {
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+  }, []);
   return (
     <section className="relative min-h-screen text-gray-900 dark:text-white w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20" id="experience">
       {/* Edge-to-Edge Background canvas */}
@@ -130,8 +166,8 @@ const Experience = () => {
                   {/* Metadata Row (Period, Location, University Association) */}
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-400">
                     <div className="flex items-center gap-1.5">
-                      <FiCalendar className="w-4 h-4 text-purple-500" />
-                      <span>{exp.period}</span>
+                      <FiCalendar className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
+                      <span>{now ? formatExperiencePeriod(exp.period, now) : exp.period}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">

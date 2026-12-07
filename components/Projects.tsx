@@ -44,19 +44,19 @@ const Projects = () => {
     setActiveImageIndex(0);
   };
 
-  // Bulletproof Code button style helper to guarantee BLACK text in light mode
+  // Clean, high-contrast Code button style
   const getCodeButtonStyle = () => {
     if (theme === 'dark') {
-      return 'bg-white text-gray-900 hover:bg-gray-100 border border-white/20 shadow-md';
+      return 'bg-white text-gray-900 hover:bg-gray-100 border border-white/20 shadow-sm';
     }
-    return 'bg-gray-100 text-black border-2 border-gray-900 hover:bg-gray-200 shadow-md';
+    return 'bg-gray-100 text-gray-900 border border-gray-300 hover:border-blue-500 hover:bg-blue-50/60 shadow-sm';
   };
 
   const getSecondaryButtonStyle = () => {
     if (theme === 'dark') {
-      return 'bg-gray-800 text-white hover:bg-gray-700 border border-gray-700 shadow-md';
+      return 'bg-gray-800 text-white hover:bg-gray-700 border border-gray-700 shadow-sm';
     }
-    return 'bg-white text-black border-2 border-gray-900 hover:bg-gray-100 shadow-md';
+    return 'bg-white text-gray-800 border border-gray-300 hover:border-blue-500 hover:bg-gray-50 shadow-sm';
   };
 
   return (
@@ -94,22 +94,25 @@ const Projects = () => {
         </motion.div>
 
         {/* Compact 3-Column Grid */}
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 max-w-7xl mx-auto'>
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 max-w-7xl mx-auto'>
           {(PROJECTS as Project[]).map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -6 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
+              whileHover={{ y: -5 }}
               onClick={() => handleOpenProject(project)}
               className='group backdrop-blur-2xl bg-white/95 dark:bg-gray-900/80 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-blue-500/20 dark:hover:shadow-[0_20px_45px_rgba(6,182,212,0.15)] transition-all duration-300 border border-gray-200/90 dark:border-white/10 hover:border-blue-500/70 dark:hover:border-cyan-400/70 flex flex-col h-full cursor-pointer hover:bg-white dark:hover:bg-gray-800/90'
             >
               {/* Image Container */}
               <div className='relative aspect-[16/10] max-h-48 overflow-hidden bg-gray-100 dark:bg-gray-800 flex-shrink-0'>
-                <motion.img
+                <img
                   src={project.image.src}
                   alt={project.name}
+                  loading="lazy"
+                  decoding="async"
                   className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
                 />
                 <div className="absolute top-2.5 right-2.5 z-10 pointer-events-none">
@@ -141,17 +144,22 @@ const Projects = () => {
                   </p>
                 </div>
 
-                <div className='space-y-3 pt-2 border-t border-gray-200/80 dark:border-gray-800'>
-                  {/* Compact Tech Tags */}
+                <div className='space-y-3 pt-2.5 border-t border-gray-200/80 dark:border-gray-800'>
+                  {/* Compact Tech Tags (Capped at 4 for uniform card alignment) */}
                   <div className='flex flex-wrap gap-1.5'>
-                    {project.tech.map((tech: string, techIdx: number) => (
+                    {project.tech.slice(0, 4).map((tech: string, techIdx: number) => (
                       <span
                         key={techIdx}
-                        className='px-2.5 py-0.5 text-[11px] font-semibold text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-white/10 rounded-md border border-gray-200 dark:border-white/10'
+                        className='px-2 py-0.5 text-[11px] font-semibold text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-white/10 rounded-md border border-gray-200/80 dark:border-white/10'
                       >
                         {tech}
                       </span>
                     ))}
+                    {project.tech.length > 4 && (
+                      <span className='px-2 py-0.5 text-[11px] font-bold text-blue-600 dark:text-cyan-400 bg-blue-500/10 dark:bg-cyan-500/10 rounded-md border border-blue-500/20 dark:border-cyan-500/20'>
+                        +{project.tech.length - 4}
+                      </span>
+                    )}
                   </div>
 
                   {/* Action Buttons */}

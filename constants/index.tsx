@@ -1,29 +1,29 @@
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 
-import projectImage1 from "../assets/project1.png";
-import projectImage2 from "../assets/project2.png";
+import projectImage1 from "../assets/project1.webp";
+import projectImage2 from "../assets/project2.webp";
 import projectImage3 from "../assets/project3.png";
 import projectImage4 from "../assets/project4.png";
-import projectImage5 from "../assets/project5.png";
-import projectImage6 from "../assets/project6.png";
-import projectImage7 from "../assets/project7.png";
-import projectImage8 from "../assets/project8.png";
-import projectImage9 from "../assets/project9.png";
-import projectImage10 from "../assets/project10.png";
-import projectImage11 from "../assets/project11.png";
-import projectImage12 from "../assets/project12.png";
-import projectImage13 from "../assets/project13.png";
+import projectImage5 from "../assets/project5.webp";
+import projectImage6 from "../assets/project6.webp";
+import projectImage7 from "../assets/project7.webp";
+import projectImage8 from "../assets/project8.webp";
+import projectImage9 from "../assets/project9.webp";
+import projectImage10 from "../assets/project10.webp";
+import projectImage11 from "../assets/project11.webp";
+import projectImage12 from "../assets/project12.webp";
+import projectImage13 from "../assets/project13.webp";
 
 import htmlImg from "@/assets/html.png";
 import cssImg from "@/assets/css.png";
 import jsImg from "@/assets/JavaScript.png";
-import bootstrapImg from "@/assets/bootstrap.png";
+import bootstrapImg from "@/assets/bootstrap.webp";
 import tailwindcssImg from "@/assets/tailwindcss.png";
 import reactImg from "@/assets/react.png";
 import nextjsImg from "@/assets/nextJs.png";
 import typescriptImg from "@/assets/typescript.png";
 import reactnativeImg from "@/assets/reactnative.png";
-import phpImg from "@/assets/php.png";
+import phpImg from "@/assets/php.webp";
 import nodejsImg from "@/assets/nodeJs.png";
 import expressJsImg from "@/assets/expressJs.png";
 import mongodbImg from "@/assets/mongoDB.png";
@@ -36,20 +36,20 @@ import Image from "next/image";
 import uwuImg from "@/assets/uwu.jpg";
 import jhcImg from "@/assets/jhc.png";
 import djangoImg from "@/assets/django.png";
-import laravelImg from "@/assets/laravel.png";
+import laravelImg from "@/assets/laravel.webp";
 import supabaseImg from "@/assets/supabase.png";
-import postgresImg from "@/assets/postgresqlicon.png";
+import postgresImg from "@/assets/postgresqlicon.webp";
 import gitImg from "@/assets/git.png";
 import githubImg from "@/assets/github.png";
 import vscodeImg from "@/assets/vscode.png";
 import postmanImg from "@/assets/postman.png";
-import linuxImg from "@/assets/linux.png";
+import linuxImg from "@/assets/linux.webp";
 import figmaImg from "@/assets/figma.png";
 import androidStudioImg from "@/assets/androidstudio.png";
 import springbootImg from "@/assets/springboot.png";
 import firestoreImg from "@/assets/firestore.png";
 import csiDevImg from "@/assets/CSI_DEV.jpg";
-import vinasaiImg from "@/assets/vinasai.png";
+import vinasaiImg from "@/assets/vinasai.webp";
 import { i } from "framer-motion/client";
 
 
@@ -436,7 +436,7 @@ export const EXPERIENCES = [
     role: "Software Engineer Intern",
     company: "Vinasai Inc",
     employmentType: "Internship",
-    period: "Oct 2026 - Present · 2 mos",
+    period: "Oct 2026 - Present",
     status: "Currently Active",
     location: "Canada · Remote",
     logo: vinasaiImg,
@@ -459,7 +459,7 @@ export const EXPERIENCES = [
     role: "Full Stack Developer - Intern",
     company: "CSI-DevTeam",
     employmentType: "Part-time",
-    period: "Jun 2026 - Present · 3 mos",
+    period: "Jun 2026 - Present",
     status: "Currently Active",
     location: "Badulla District, Uva Province, Sri Lanka · Hybrid",
     institution: "Under Uva Wellassa University of Sri Lanka",

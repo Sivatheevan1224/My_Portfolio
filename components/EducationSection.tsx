@@ -7,123 +7,90 @@ import SectionFloatingIcons from './SectionFloatingIcons';
 
 const EducationSection = () => {
     return (
-        <section className='relative min-h-screen text-gray-900 dark:text-white w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 md:pt-12 pb-4 sm:pb-8 md:pb-10' id='education'>
+        <section className='relative text-gray-900 dark:text-white w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16' id='education'>
             {/* Background effects */}
-            <div className="absolute inset-0 overflow-hidden">
-                {/* light-mode subtle backdrop; dark-mode keeps dark backdrop */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute inset-0 bg-transparent dark:bg-black/90" />
                 <SectionFloatingIcons />
             </div>
 
-            <div className="relative max-w-6xl mx-auto">
+            <div className="relative max-w-5xl mx-auto">
                 {/* Section Header */}
                 <motion.div 
-                    className='text-center mb-6 sm:mb-12 md:mb-16'
+                    className='text-center mb-8 sm:mb-12'
                     initial={{ opacity: 0, y: -20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
                 >
-                    <h2 className='text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 text-gray-900 dark:text-white'>
+                    <h2 className='text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-3 text-gray-900 dark:text-white tracking-tight'>
                         Education <span className="text-blue-600 dark:text-cyan-400">Journey</span>
                     </h2>
                     <motion.div 
-                        className="w-16 sm:w-20 h-1.5 bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-400 mx-auto rounded-full mb-3 sm:mb-6 section-underline shadow-md shadow-blue-500/30"
+                        className="w-16 sm:w-20 h-1.5 bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-400 mx-auto rounded-full mb-3 section-underline shadow-md shadow-blue-500/30"
                         initial={{ scaleX: 0 }}
                         whileInView={{ scaleX: 1 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.15 }}
                     />
-                    <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4'>
+                    <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4 font-medium'>
                         My academic journey and educational achievements that shaped my professional path
                     </p>
                 </motion.div>
 
                 <div className='max-w-4xl mx-auto relative'>
                     {/* Timeline line */}
-                    <div className='absolute left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-blue-600 via-sky-500 to-cyan-400 z-0'></div>
+                    <div className='absolute left-4 sm:left-5 top-2 bottom-2 w-[2px] bg-gradient-to-b from-blue-600 via-sky-500 to-cyan-400 z-0' />
 
                     {Array.isArray(EDUCATION) && EDUCATION.map((edu, index) => (
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: index * 0.2 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.5, delay: index * 0.15 }}
                             key={index}
-                            className='relative flex flex-col gap-4 mb-4 sm:mb-6 md:mb-8 group'
+                            className='relative flex flex-col mb-5 sm:mb-6 last:mb-0 group'
                         >
                             {/* Timeline dot */}
-                            <div className='absolute left-3 xs:left-4 transform -translate-x-1/2 w-5 xs:w-6 sm:w-8 md:w-10 h-5 xs:h-6 sm:h-8 md:h-10 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-full border-[2px] xs:border-[3px] sm:border-4 border-black shadow-lg shadow-blue-500/25 z-10'>
-                                <FaGraduationCap className="w-2 xs:w-2.5 sm:w-3 md:w-4 h-2 xs:h-2.5 sm:h-3 md:h-4 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white" />
+                            <div className='absolute left-4 sm:left-5 top-6 -translate-x-1/2 w-7 h-7 sm:w-9 sm:h-9 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-full border-2 sm:border-[3px] border-white dark:border-black shadow-lg shadow-blue-500/25 z-10 flex items-center justify-center'>
+                                <FaGraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
                             </div>
 
-                            {/* Content */}
-                            <div className='pl-6 xs:pl-8 w-full'>
+                            {/* Content Card */}
+                            <div className='pl-10 sm:pl-14 w-full'>
                                 <motion.div
-                                    initial={{ opacity: 0, scale: 0.96 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
-                                    transition={{ duration: 0.4, delay: index * 0.15 }}
-                                    whileHover={{ 
-                                        y: -5,
-                                        transition: { type: "spring", stiffness: 300 }
-                                    }}
-                                    className='backdrop-blur-2xl bg-white/95 dark:bg-gray-900/80 p-5 sm:p-7 md:p-8 rounded-2xl shadow-xl border border-gray-200/90 dark:border-white/10 hover:border-blue-500/70 dark:hover:border-cyan-400/70 hover:shadow-2xl hover:shadow-blue-500/15 dark:hover:shadow-[0_20px_45px_rgba(6,182,212,0.12)] hover:bg-white dark:hover:bg-gray-800/90 transition-all duration-300 relative overflow-hidden'
+                                    whileHover={{ y: -4 }}
+                                    transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                                    className='backdrop-blur-2xl bg-white/95 dark:bg-gray-900/80 p-5 sm:p-6 md:p-7 rounded-2xl shadow-lg border border-gray-200/90 dark:border-white/10 hover:border-blue-500/70 dark:hover:border-cyan-400/70 hover:shadow-xl hover:shadow-blue-500/15 dark:hover:shadow-[0_18px_40px_rgba(6,182,212,0.12)] hover:bg-white dark:hover:bg-gray-800/90 transition-all duration-300 relative overflow-hidden'
                                 >
-                                    <div className='relative z-10'>
-                                        <div className='flex items-start gap-2 xs:gap-3 sm:gap-4 md:gap-6 mb-2 xs:mb-3 sm:mb-4 md:mb-6'>
-                                            <motion.div 
-                                                className='w-8 h-8 xs:w-10 xs:h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl overflow-hidden flex-shrink-0 bg-white/70 dark:bg-gradient-to-br dark:from-blue-500/20 dark:to-cyan-500/20 flex items-center justify-center transition-all duration-300 relative z-30'
-                                                whileHover={{ 
-                                                    scale: 1.2, 
-                                                    rotate: 360,
-                                                    transition: { duration: 0.6 }
-                                                }}
-                                            >
-                                                {edu.img}
-                                            </motion.div>
-                                            <div className='min-w-0 flex-1'>
-                                                <motion.h3 
-                                                    className='text-sm xs:text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-0.5 xs:mb-1 sm:mb-2 break-words transition-all duration-300'
-                                                    whileHover={{ x: 5 }}
-                                                >
-                                                    {edu.degree}
-                                                </motion.h3>
-                                                <motion.div 
-                                                    className='flex items-center gap-1.5 xs:gap-2 text-blue-500 hover:text-blue-400'
-                                                    whileHover={{ x: 5 }}
-                                                >
-                                                    <motion.div
-                                                        whileHover={{ rotate: 360, scale: 1.2 }}
-                                                        transition={{ duration: 0.5 }}
-                                                    >
-                                                        <FaUniversity className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
-                                                    </motion.div>
-                                                    <p className='text-[10px] xs:text-xs sm:text-sm md:text-base font-medium break-words text-gray-700 dark:text-gray-300'>
-                                                        {edu.institution}
-                                                    </p>
-                                                </motion.div>
+                                    <div className='relative z-10 space-y-3 sm:space-y-4'>
+                                        <div className='flex flex-col sm:flex-row sm:items-start justify-between gap-3'>
+                                            <div className='flex items-start gap-3 sm:gap-4 min-w-0'>
+                                                <div className='w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden flex-shrink-0 bg-gray-50 dark:bg-white/10 border border-gray-200/80 dark:border-white/10 flex items-center justify-center p-1 shadow-sm group-hover:scale-105 transition-transform duration-300'>
+                                                    {edu.img}
+                                                </div>
+                                                <div className='min-w-0 flex-1'>
+                                                    <h3 className='text-base sm:text-lg md:text-xl font-bold text-gray-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors'>
+                                                        {edu.degree}
+                                                    </h3>
+                                                    <div className='flex items-center gap-1.5 mt-1 text-blue-600 dark:text-cyan-400'>
+                                                        <FaUniversity className="w-3.5 h-3.5 flex-shrink-0" />
+                                                        <p className='text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300'>
+                                                            {edu.institution}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 border border-blue-500/20 dark:border-cyan-500/20 text-xs font-semibold self-start flex-shrink-0'>
+                                                <FaCalendarAlt className="w-3 h-3 flex-shrink-0" />
+                                                <span>{edu.duration}</span>
                                             </div>
                                         </div>
-                                        
-                                        <div className='space-y-1.5 xs:space-y-2 sm:space-y-3 md:space-y-4'>
-                                            <motion.div 
-                                                className='flex items-center gap-1.5 xs:gap-2 text-purple-500 hover:text-purple-400'
-                                                whileHover={{ x: 5 }}
-                                            >
-                                                <motion.div
-                                                    whileHover={{ scale: 1.3, rotate: 15 }}
-                                                    transition={{ duration: 0.3 }}
-                                                >
-                                                    <FaCalendarAlt className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
-                                                </motion.div>
-                                                <p className='text-[10px] xs:text-xs sm:text-sm md:text-base font-medium text-gray-700 dark:text-gray-300'>
-                                                    {edu.duration}
-                                                </p>
-                                            </motion.div>
-                                            <motion.p 
-                                                className='text-[10px] xs:text-xs sm:text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed hover:text-gray-900 dark:hover:text-white transition-colors duration-300'
-                                                whileHover={{ x: 5 }}
-                                            >
-                                                {edu.description}
-                                            </motion.p>
-                                        </div>
+
+                                        <p className='text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed pt-2 border-t border-gray-100 dark:border-white/10'>
+                                            {edu.description}
+                                        </p>
                                     </div>
                                 </motion.div>
                             </div>

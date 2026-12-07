@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import logo from '@/assets/hero4.png';
+import logo from '@/assets/hero4.webp';
 
 const LoadingScreen = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -13,12 +13,12 @@ const LoadingScreen = () => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setIsLoading(false), 400);
+          setTimeout(() => setIsLoading(false), 120);
           return 100;
         }
-        return prev + 10;
+        return prev + 20;
       });
-    }, 120);
+    }, 35);
 
     return () => clearInterval(interval);
   }, []);
@@ -28,8 +28,8 @@ const LoadingScreen = () => {
       {isLoading && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, filter: "blur(10px)" }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
           className="fixed inset-0 z-[99999] flex items-center justify-center bg-white dark:bg-black text-gray-900 dark:text-white overflow-hidden p-4"
         >
           {/* Subtle Ambient Light Glows */}

@@ -1,7 +1,5 @@
 "use client"
 import React from 'react';
-import { motion } from 'framer-motion';
-import HeroStarBackground from './HeroStarBackground';
 import { 
   FiCode, FiGitBranch, FiTerminal, FiDatabase, FiServer, FiLayers, FiCpu, FiCloud,
   FiBox, FiCommand, FiZap, FiPackage, FiTool, FiMonitor
@@ -76,34 +74,24 @@ const SectionFloatingIcons = () => {
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      {/* Interactive Shooting Star & Twinkling Canvas */}
-      <HeroStarBackground />
-
-      {/* Floating Tech Icons Layer */}
-      <div className="opacity-80 dark:opacity-50">
-        {icons.map((item, index) => {
+      {/* Floating Tech Icons Layer - Lightweight CSS animations */}
+      <div className="opacity-70 dark:opacity-45">
+        {icons.slice(0, 18).map((item, index) => {
           const { Icon, color, size, delay } = item;
           const position = positions[index % positions.length];
+          const hideOnMobile = index >= 8 ? 'hidden md:block' : '';
 
           return (
-            <motion.div
+            <div
               key={index}
-              className={`absolute ${position} ${color} ${size}`}
-              initial={{ opacity: 1, scale: 1 }}
-              animate={{
-                scale: [1, 1.1, 1],
-                y: [0, -15, 0],
-                rotate: [0, 8, -8, 0],
-              }}
-              transition={{
-                duration: 6 + index * 0.3,
-                repeat: Infinity,
-                delay: delay,
-                ease: "easeInOut",
+              className={`absolute ${position} ${color} ${size} ${hideOnMobile} animate-float-slow`}
+              style={{
+                animationDuration: `${6 + (index % 5) * 0.9}s`,
+                animationDelay: `${delay}s`,
               }}
             >
               <Icon />
-            </motion.div>
+            </div>
           );
         })}
       </div>

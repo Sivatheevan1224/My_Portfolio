@@ -1,9 +1,10 @@
 "use client";
 import { HERO, SOCIAL_MEDIA_LINKS } from "@/constants";
 import React, { useState, useEffect, useRef } from "react";
-import cardimg from "@/assets/hero3.png";
+import Image from "next/image";
+import cardimg from "@/assets/hero3.webp";
 import { motion } from "framer-motion";
-import { FiArrowRight, FiDownload, FiEye, FiCode, FiCpu, FiCheckCircle } from 'react-icons/fi';
+import { FiArrowRight, FiDownload, FiEye } from 'react-icons/fi';
 import HeroFloatingIcons from './HeroFloatingIcons';
 import { 
   SiReact, SiNextdotjs, SiNodedotjs, SiTypescript, SiJavascript, SiPython,
@@ -105,7 +106,7 @@ const Hero = () => {
           <HeroFloatingIcons />
         </div>
 
-        <div className="relative w-full max-w-[1440px] mx-auto flex-1 flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-10 xl:gap-14 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-[72px] sm:pt-20 lg:pt-14 pb-3 z-10">
+        <div className="relative w-full max-w-[1440px] mx-auto flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-6 lg:gap-10 xl:gap-14 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-[76px] sm:pt-20 lg:pt-16 pb-4 z-10">
           
           {/* Left Text & CTA Section */}
           <motion.div
@@ -186,7 +187,7 @@ const Hero = () => {
 
             {/* Social Media Links with Glass Hover */}
             <motion.div 
-              className="flex items-center justify-center lg:justify-start gap-3 sm:gap-3.5 mb-3 sm:mb-4.5"
+              className="flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mb-4 sm:mb-5"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -200,7 +201,7 @@ const Hero = () => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: index * 0.1 }}
-                    whileHover={{ scale: 1.1, rotate: 5, y: -2 }}
+                    whileHover={{ scale: 1.08, y: -2 }}
                     whileTap={{ scale: 0.95 }}
                     href={hrefValue}
                     target={isMail ? undefined : '_blank'}
@@ -213,7 +214,7 @@ const Hero = () => {
                         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }
                     }}
-                    className="p-2.5 sm:p-3 rounded-2xl backdrop-blur-xl bg-white/80 dark:bg-white/10 border border-gray-200/80 dark:border-white/10 shadow-md hover:shadow-lg hover:border-blue-500/60 dark:hover:border-blue-500/60 transition-all text-lg sm:text-xl text-gray-800 dark:text-white hover:text-blue-600 dark:hover:text-cyan-400"
+                    className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl sm:rounded-2xl backdrop-blur-xl bg-white/80 dark:bg-white/10 border border-gray-200/80 dark:border-white/10 shadow-sm hover:shadow-md hover:border-blue-500/60 dark:hover:border-blue-500/60 transition-all text-gray-800 dark:text-white hover:text-blue-600 dark:hover:text-cyan-400 [&_svg]:w-5 [&_svg]:h-5"
                   >
                     {link.icon}
                   </motion.a>
@@ -289,7 +290,7 @@ const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Visual Section with 3D Glass Frame & Dynamic Cursor Crossover Stat Badges */}
+          {/* Right Visual Section with 3D Glass Frame */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -309,85 +310,16 @@ const Hero = () => {
                 {/* Glow ring behind image */}
                 <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-blue-500/20 via-cyan-500/20 to-blue-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity" />
 
-                {/* Hero Image - Prominent, clean width */}
-                <motion.img
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.8 }}
-                  src={cardimg.src}
+                {/* Hero Image - Prominent, clean width, immediate LCP paint */}
+                <Image
+                  src={cardimg}
                   alt="Sivatheevan"
+                  priority
                   className="relative w-full max-w-[240px] sm:max-w-[320px] md:max-w-[380px] lg:max-w-[460px] xl:max-w-[500px] max-h-[34vh] sm:max-h-[46vh] lg:max-h-[56vh] h-auto object-contain rounded-2xl filter drop-shadow-2xl mx-auto"
-                  width={500}
-                  height={500}
+                  width={433}
+                  height={577}
                 />
               </div>
-
-              {/* ------------------------------------------------------------- */}
-              {/* STATIC CORNER STAT BADGES (CLEAN CORNER OVERLAYS)             */}
-              {/* ------------------------------------------------------------- */}
-
-              {/* Stat Badge 1: Top-Left */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.9 }}
-                whileHover={{ scale: 1.05 }}
-                className="absolute -top-3 -left-3 sm:-top-3 sm:-left-6 lg:-left-8 z-20 p-2 sm:p-2.5 sm:px-3.5 rounded-2xl backdrop-blur-2xl bg-white/95 dark:bg-gray-900/90 border border-gray-200/90 dark:border-white/20 shadow-xl shadow-blue-500/10 dark:shadow-blue-500/20 flex items-center gap-2 sm:gap-2.5 cursor-pointer group hover:border-blue-500/50 transition-colors"
-              >
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white text-sm sm:text-base shadow-md shadow-blue-500/30 group-hover:rotate-12 transition-transform flex-shrink-0">
-                  <FiCode />
-                </div>
-                <div>
-                  <div className="text-xs sm:text-base font-bold bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400 bg-clip-text text-transparent">
-                    10+
-                  </div>
-                  <div className="text-[9px] sm:text-[11px] font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">
-                    Projects Completed
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Stat Badge 2: Bottom-Right */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 1.1 }}
-                whileHover={{ scale: 1.05 }}
-                className="absolute -bottom-3 -right-3 sm:-bottom-3 sm:-right-6 lg:-right-8 z-20 p-2 sm:p-2.5 sm:px-3.5 rounded-2xl backdrop-blur-2xl bg-white/95 dark:bg-gray-900/90 border border-gray-200/90 dark:border-white/20 shadow-xl shadow-cyan-500/10 dark:shadow-cyan-500/20 flex items-center gap-2 sm:gap-2.5 cursor-pointer group hover:border-cyan-500/50 transition-colors"
-              >
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-sm sm:text-base shadow-md shadow-cyan-500/30 group-hover:-rotate-12 transition-transform flex-shrink-0">
-                  <FiCpu />
-                </div>
-                <div>
-                  <div className="text-xs sm:text-base font-bold bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 bg-clip-text text-transparent">
-                    15+
-                  </div>
-                  <div className="text-[9px] sm:text-[11px] font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">
-                    Technologies Used
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Stat Badge 3: Upper-Right Flank (Degree & University) - Staggered so it never collides on tablet */}
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.3 }}
-                whileHover={{ scale: 1.05 }}
-                className="hidden sm:flex absolute top-6 sm:top-10 lg:top-4 -right-3 sm:-right-6 lg:-right-8 z-20 p-2 sm:p-2.5 sm:px-3.5 rounded-2xl backdrop-blur-2xl bg-white/95 dark:bg-gray-900/90 border border-gray-200/90 dark:border-white/20 shadow-xl shadow-emerald-500/10 dark:shadow-emerald-500/20 items-center gap-2 sm:gap-2.5 cursor-pointer group max-w-[200px] sm:max-w-[220px] hover:border-emerald-500/50 transition-colors"
-              >
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center text-white text-sm sm:text-base shadow-md shadow-emerald-500/30 group-hover:scale-110 transition-transform flex-shrink-0">
-                  <FiCheckCircle />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[11px] sm:text-xs font-bold text-gray-900 dark:text-white leading-tight truncate">
-                    B.Sc (Hons) CST
-                  </div>
-                  <div className="text-[9px] sm:text-[10px] font-medium text-gray-600 dark:text-gray-400 leading-snug mt-0.5 truncate">
-                    Uva Wellassa University
-                  </div>
-                </div>
-              </motion.div>
 
             </div>
           </motion.div>
