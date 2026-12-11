@@ -13,6 +13,7 @@ import projectImage10 from "../assets/project10.webp";
 import projectImage11 from "../assets/project11.webp";
 import projectImage12 from "../assets/project12.webp";
 import projectImage13 from "../assets/project13.webp";
+import fasUwuImg from "../assets/fas_uwu.webp";
 
 import htmlImg from "@/assets/html.png";
 import cssImg from "@/assets/css.png";
@@ -87,6 +88,18 @@ export const PROJECTS = [
     tech: ["Next.js", "React Native", "Node.js", "Express.js", "TypeScript", "PostgreSQL"],
   },
   {
+    id: 11,
+    name: "Faculty of Applied Sciences Website – UWU",
+    type: "CSI Dev Team (2026 – Present) · Frontend & Backend Developer",
+    status: "In Progress (Under Development)",
+    description:
+      "Developing the official Faculty of Applied Sciences website (Uva Wellassa University) as part of the CSI Dev Team (2026 – Present). Mainly building responsive frontend features with React, and contributing to backend REST APIs using Spring Boot and MySQL within a micro-monolith architecture.",
+    image: fasUwuImg,
+    githubLink: "",
+    viewDemo: "https://fas.uwu.ac.lk/",
+    tech: ["React", "Spring Boot", "MySQL", "Micro-Monolith Architecture", "REST APIs"],
+  },
+  {
     id: 2,
     name: "GearSphere ",
     type: "Full-Stack Web Application",
@@ -111,17 +124,17 @@ export const PROJECTS = [
     viewDemo: "https://sivatheevan1224.github.io/My_Portfolio/",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"]
   },
-  {
-    id: 4,
-    name: "NexusAI – Enterprise AI Customer Support & RAG Platform",
-    type: "Enterprise AI System & Copilot",
-    status: "In Progress (Under Development)",
-    description: "Full-stack enterprise AI customer support system and copilot platform built with Spring Boot 3, Java 17, and Next.js 14. Features vector Retrieval-Augmented Generation (RAG) powered by Google Gemini AI for automated Knowledge Base answers, automated ticket escalation for low-confidence queries (<45%), an Agent Command Workspace with customer sentiment analysis (FRUSTRATED, URGENT), 1-click AI draft replies, and real-time operations telemetry.",
-    image: projectImage11,
-    githubLink: "https://github.com/Sivatheevan1224/ai-customer-support-app.git",
-    viewDemo: "https://ai-customer-support-app-tawny.vercel.app/",
-    tech: ["Spring Boot 3", "Java 17", "Next.js 14", "React", "Google Gemini AI", "PostgreSQL", "Tailwind CSS", "Docker"]
-  },
+  // {
+  //   id: 4,
+  //   name: "NexusAI – Enterprise AI Customer Support & RAG Platform",
+  //   type: "Enterprise AI System & Copilot",
+  //   status: "In Progress (Under Development)",
+  //   description: "Full-stack enterprise AI customer support system and copilot platform built with Spring Boot 3, Java 17, and Next.js 14. Features vector Retrieval-Augmented Generation (RAG) powered by Google Gemini AI for automated Knowledge Base answers, automated ticket escalation for low-confidence queries (<45%), an Agent Command Workspace with customer sentiment analysis (FRUSTRATED, URGENT), 1-click AI draft replies, and real-time operations telemetry.",
+  //   image: projectImage11,
+  //   githubLink: "https://github.com/Sivatheevan1224/ai-customer-support-app.git",
+  //   viewDemo: "https://ai-customer-support-app-tawny.vercel.app/",
+  //   tech: ["Spring Boot 3", "Java 17", "Next.js 14", "React", "Google Gemini AI", "PostgreSQL", "Tailwind CSS", "Docker"]
+  // },
 
   {
     id: 5,
